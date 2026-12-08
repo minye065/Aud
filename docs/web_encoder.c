@@ -251,7 +251,7 @@ noteEvent* encode(float* passedInPCM, unsigned int totalSize, unsigned int sampl
 					float sortedHz = peakHzAndMagnitudeStorage[k * 16 + i * 2];
 					float sortedMagnitude = peakHzAndMagnitudeStorage[k * 16 + i * 2 + 1];
 					int shiftIndex = i - 1;
-					while (shiftIndex >= 0 && peakHzAndMagnitudeStorage[k * 16 + shiftIndex * 2] > i)
+					while (shiftIndex >= 0 && peakHzAndMagnitudeStorage[k * 16 + shiftIndex * 2] > sortedHz)
 					{
 						peakHzAndMagnitudeStorage[k * 16 + (shiftIndex + 1) * 2] = peakHzAndMagnitudeStorage[k * 16 + shiftIndex * 2];
 						peakHzAndMagnitudeStorage[k * 16 + (shiftIndex + 1) * 2 + 1] = peakHzAndMagnitudeStorage[k * 16 + shiftIndex * 2 + 1];
